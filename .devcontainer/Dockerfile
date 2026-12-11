@@ -7,7 +7,7 @@ FROM buildpack-deps:bookworm AS nodejs
 ARG NODE_FOLDER
 RUN mkdir -p "${NODE_FOLDER}"
 
-ENV NODE_VERSION=22.17.1
+ENV NODE_VERSION=26.14.0
 
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)" \
   && case "${dpkgArch##*-}" in \
@@ -24,13 +24,13 @@ RUN ARCH= && dpkgArch="$(dpkg --print-architecture)" \
   # gpg keys listed at https://github.com/nodejs/node#release-keys
   && set -ex \
   && for key in \
-    C0D6248439F1D5604AAFFB4021D900FFDB233756 \
+    5BE8A3F6C8A5C01D106C0AD820B1A390B168D356 \
     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7 \
     CC68F5A3106FF448322E48ED27F5E38D5B0A215F \
-    8FCCA13FEF1D0C2E91008E09770F7A9A5AE15600 \
     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4 \
     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C \
     108F52B48DB57BB0CC439B2997B01419BD92F80A \
+    655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD \
     A363A499291CBBC940DD62E41F10027AF002F8B0 \
   ; do \
       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } || \
@@ -73,4 +73,6 @@ COPY --from=rust:1.88 /usr/local/cargo /usr/local/cargo
 COPY --from=rust:1.88 /usr/local/rustup /usr/local/rustup
 # Get NodeJS
 COPY --from=nodejs "${NODE_FOLDER}" /usr/local
-RUN corepack enable pnpm && corepack install -g pnpm
+RUN npm install -g corepack \
+  && corepack enable pnpm   \
+  && corepack install -g pnpm

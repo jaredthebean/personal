@@ -30,10 +30,11 @@ that distribution.  Still need cache-busting for end-user browser caches though.
  - [`pnpm`](https://pnpm.io/) for managing my dependencies.
  - `vite` just for a dev server.
 ### Production Builds
- - [`html-minifier-next`](https://github.com/j9t/html-minifier-next) for HTML minification.
- - [`subfont`](https://github.com/Munter/subfont) to download my fonts from Google Fonts and subset them to just the characters used in the site (drastically reducing their size).
+ - [`html-minifier`](https://github.com/j9t/html-minifier) for HTML minification.
+ - [`subfont`](https://github.com/Munter/subfont) to download my fonts from Google Fonts and subset them to just the characters used in the site (drastically reducing their size). 7.3.0 seems to have a breaking change so I stop at 7.2.3.
  - [`lightningcss`](https://lightningcss.dev/) for CSS minification and a _little_ transpilation (until CSS nesting is better supported)
- - [`critical`](https://github.com/addyosmani/critical) for 'above-the-fold' or 'critical' CSS inlining in the HTML.
+ - [`critical`](https://github.com/addyosmani/critical) for 'above-the-fold' or 'critical' CSS inlining in the HTML. This requires playwright
+ and chromium - which I install via postinstall script.
 ### Code Cleanliness
  - [`pre-commit`](https://pre-commit.com/) for running most of the code cleanliness tools on git commits.
  - [Nu HTML Validator](https://validator.w3.org/nu/about.html) for ensuring my HTML is valid (and I haven't missed a closing tag, etc.)

@@ -24,7 +24,7 @@ HTML="${BUILD}/html"
 mkdir -p "${HTML}"
 cp -r "${SRC}"/. "${HTML}"
 find "${HTML}" -name '*.html' \
-  -exec pnpm exec html-minifier-next -c "${PWD}/${SCRIPTS}/html-minifier.config.json" -o '{}.min' '{}' \; \
+  -exec pnpm exec html-minifier -c "${PWD}/${SCRIPTS}/html-minifier.config.json" -o '{}.min' '{}' \; \
   -exec mv '{}.min' '{}' \;
 
 # Subfont
@@ -47,9 +47,7 @@ echo "Inlining 'above-the-fold' 'critical' CSS"
 CRITICAL_CSS="${BUILD}/critical"
 mkdir -p "${CRITICAL_CSS}"
 cp -r "${MINIFY_CSS}"/. "${CRITICAL_CSS}"
-find "${CRITICAL_CSS}" -name '*.html' \
-  -exec sh -c 'pnpm exec critical "$1" -b "$2" -i --strict > "$1.critical"' exec-critical '{}' "${CRITICAL_CSS}" \; \
-  -exec mv '{}.critical' '{}' \;
+pnpm exec critical "${CRITICAL_CSS}" --engine render --inline --write
 
 # Export to dist
 echo "Exporting to dist/"

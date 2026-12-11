@@ -70,15 +70,22 @@
             <span class="team">AI/ML</span>
           </p>
           <p class="description">
-            Supporting the data scientists at the company.  Setting up data pipelines using sourced
-            from the main application databases CDC streams. Since Credit Genie is fully an AWS shop
-            Kinesis is the stream of choice (over Kafka.)  Helped get Kinesis Client Library apps up
-            to split, combine, and do light processing of the streams coming from the regular backend
-            team.  Flink into Iceberg as our data "lakehouse" is coming up.  Lots of Terraform,
-            AWS-specific tech and K8s knowledge in my day-to-day.  Might be closer to MLOps than
-            anything
+            A lot of the data side of the MLEng/MLOps life.  Worked with both batch (Spark) and
+            streaming (Flink) systems - with a focus on streaming.  Since it is an AWS shop Kinesis
+            has been the streaming system of choice, though we run our own Spark and Flink jobs in our
+            teams K8s cluster via their open source operators.  Decent chunk of Terraform IaC as well
+            - including cross-AWS-account stuff since most of the ML works sits in its own account.
+            Finally maintain our own data "lakehouse" - aka Iceberg table sourced from streams and Flink
+            jobs, but compacted and maintained with Spark.  All this to try and keep training-serving skew
+            low, so keeping data available in a "streaming", low-latency fashion for inference while
+            keeping all the data associated with the appropriate time-stamps in our historical Iceberg
+            stores so training dataset generation doesn't accidentally "look into the future".
 
-            First time being a manager (a mini one with just two reports.)  So far so good.
+            Had a small hand in our ML model serving stack, but mostly during the initial investigation
+            phase before handing it off to another.  Want more time to dive more fully into KServe and
+            MLflow though
+
+            Also my first time being a manager (a mini one with just two reports.)  So far so good.
           </p>
         </div>
         <div id="dad">

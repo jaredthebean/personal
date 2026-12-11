@@ -7,3 +7,7 @@ onlyBuiltDependencies:
   - core-js
   - lightningcss-cli
   - puppeteer
+overrides:
+  # Force patched yargs for newer esm-default node (25+) in subfont
+  # See https://github.com/yargs/yargs/issues/2509#issuecomment-4747961360
+  "yargs@^17.7.1": "^17.7.2" 
