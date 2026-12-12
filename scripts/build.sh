@@ -49,7 +49,16 @@ mkdir -p "${CRITICAL_CSS}"
 cp -r "${MINIFY_CSS}"/. "${CRITICAL_CSS}"
 pnpm exec critical "${CRITICAL_CSS}" --engine render --inline --write
 
+# Reording head tags so meta ones come first
+echo "Ordering head tags"
+ORDERED_HEAD="${BUILD}/ordered"
+mkdir -p "${ORDERED_HEAD}"
+cp -r "${CRITICAL_CSS}"/. "${ORDERED_HEAD}"
+find "${ORDERED_HEAD}" -name '*.html' \
+  -exec pnpm exec node ${SCRIPTS}/meta-first '{}' -o '{}.ordered' \; \
+  -exec mv '{}.ordered' '{}' \;
+
 # Export to dist
 echo "Exporting to dist/"
 mkdir -p "${FINAL}"
-cp -r "${CRITICAL_CSS}/." "${FINAL}"
+cp -r "${ORDERED_HEAD}/." "${FINAL}"
